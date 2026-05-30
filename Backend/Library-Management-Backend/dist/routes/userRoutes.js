@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const userController_1 = require("../controllers/userController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const roleMiddleware_1 = require("../middlewares/roleMiddleware");
+const router = (0, express_1.Router)();
+router.get("/admin/check-user-related-info", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, userController_1.getUsers);
+// router.get("/admin/check-user-detail/:id", authenticate, adminOnly, getUsers);
+router.get("/check-own-user-detail/:id", authMiddleware_1.authenticate, userController_1.userdetail);
+router.get("/:id", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, userController_1.getUserWithBooks);
+router.put("/admin-update-user-details/:id", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, userController_1.updateUser);
+router.patch("/admin-user-status-update/:id/status", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, userController_1.updateUserStatus);
+router.delete("/admin/delete-user/:id", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, userController_1.deleteUser);
+exports.default = router;

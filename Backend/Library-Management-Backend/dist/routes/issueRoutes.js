@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const issueController_1 = require("../controllers/issueController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const issueValidator_1 = require("../validators/issueValidator");
+const validationMiddleware_1 = require("../middlewares/validationMiddleware");
+const roleMiddleware_1 = require("../middlewares/roleMiddleware");
+const router = (0, express_1.Router)();
+router.post("/user-issue-book", authMiddleware_1.authenticate, issueValidator_1.issueBookValidator, validationMiddleware_1.validate, issueController_1.issueBook);
+router.patch("/user-return-book/:id/return", authMiddleware_1.authenticate, issueValidator_1.returnBookValidator, validationMiddleware_1.validate, issueController_1.returnBook);
+// router.get("/", authenticate, getUserIssues);
+router.get("/", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, issueController_1.getUserIssues);
+router.get("/user-see-issue-book-record", authMiddleware_1.authenticate, issueController_1.getMyIssues);
+router.delete("/:id", authMiddleware_1.authenticate, issueController_1.deleteIssue);
+exports.default = router;

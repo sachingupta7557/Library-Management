@@ -1,0 +1,21 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const multer_1 = __importDefault(require("multer"));
+const bookController_1 = require("../controllers/bookController");
+const authMiddleware_1 = require("../middlewares/authMiddleware");
+const roleMiddleware_1 = require("../middlewares/roleMiddleware");
+const validationMiddleware_1 = require("../middlewares/validationMiddleware");
+const bookValidator_1 = require("../validators/bookValidator");
+// const upload = require("../middlewares/uploadMiddleware");
+const router = (0, express_1.Router)();
+const upload = (0, multer_1.default)({ dest: "uploads/" });
+router.post("/admin/create-book", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, upload.single("image"), bookValidator_1.bookValidator, validationMiddleware_1.validate, bookController_1.createBook);
+router.get("/get-books", bookController_1.getBooks);
+router.get("/book/:id", bookController_1.getBookById);
+router.put("/admin/update-book/:id", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, upload.single("image"), validationMiddleware_1.validate, bookController_1.updateBook);
+router.delete("/admin/delete-book/:id", authMiddleware_1.authenticate, roleMiddleware_1.adminOnly, bookController_1.deleteBook);
+exports.default = router;

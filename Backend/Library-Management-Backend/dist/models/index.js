@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.sequelize = exports.Issue = exports.Book = exports.User = void 0;
+const user_1 = require("./user");
+Object.defineProperty(exports, "User", { enumerable: true, get: function () { return user_1.User; } });
+const book_1 = require("./book");
+Object.defineProperty(exports, "Book", { enumerable: true, get: function () { return book_1.Book; } });
+const issue_1 = require("./issue");
+Object.defineProperty(exports, "Issue", { enumerable: true, get: function () { return issue_1.Issue; } });
+const database_1 = require("../config/database");
+Object.defineProperty(exports, "sequelize", { enumerable: true, get: function () { return database_1.sequelize; } });
+user_1.User.hasMany(issue_1.Issue, { foreignKey: "userId", as: "issues" });
+issue_1.Issue.belongsTo(user_1.User, { foreignKey: "userId", as: "user" });
+book_1.Book.hasMany(issue_1.Issue, { foreignKey: "bookId", as: "issues" });
+issue_1.Issue.belongsTo(book_1.Book, { foreignKey: "bookId", as: "book" });
